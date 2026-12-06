@@ -83,7 +83,7 @@ th{font-size:13px;color:var(--mute);font-weight:500}
 td.s{color:var(--red);font-weight:700;white-space:nowrap}
 td.s.up{color:var(--wine2)}
 .foot{font-size:13px;color:var(--mute)}
-@media(max-width:600px){.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow select{flex:1 1 30%;padding-inline:8px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow input[type=search]{flex:1 1 100%}.frow select{flex:1 1 28%;padding-inline:6px;font-size:15px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -96,7 +96,7 @@ td.s.up{color:var(--wine2)}
 </div></header>
 
 <div class="filters" id="filters"><div class="frow">
-  <input type="search" id="q" placeholder="搜尋店名、地址、備註（空格分隔多個關鍵字）" aria-label="搜尋">
+  <input type="search" id="q" placeholder="搜尋店名、地址、菜系（空格＝多關鍵字）" aria-label="搜尋">
   <select id="dist" aria-label="行政區"><option value="">全部行政區</option></select>
   <select id="price" aria-label="價位"><option value="">全部價位</option><option value="1">$$ 1,000–1,999</option><option value="2">$$$ 2,000–3,499</option><option value="3">$$$$ 3,500+</option><option value="0">1,000+ 未細分</option></select>
   <select id="sort" aria-label="排序"><option value="id">依類別</option><option value="rating">Google 評分高→低</option><option value="reviews">評論數多→少</option><option value="dist">距離近→遠</option></select>
