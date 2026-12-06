@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+~$*
+.env
+desktop.ini
+.DS_Store
