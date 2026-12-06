@@ -241,7 +241,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetA
 /* shared link pasted into an already-open tab only changes the hash */
 window.addEventListener('hashchange',()=>{if(!D.length)return;load();st.shown=60;render(1)});
 /* mobile: filter bar is not sticky, offer a jump back */
-const tt=$('totop');new IntersectionObserver(([e])=>{tt.hidden=e.isIntersecting||e.boundingClientRect.top>0||getComputedStyle($('filters')).position==='sticky'}).observe($('filters'));
+const tt=$('totop'),ttu=()=>{const f=$('filters');tt.hidden=getComputedStyle(f).position==='sticky'||f.getBoundingClientRect().bottom>0};addEventListener('scroll',ttu,{passive:true});addEventListener('resize',ttu);
 tt.addEventListener('click',()=>$('filters').scrollIntoView({behavior:'smooth'}));
 }
 </script>
