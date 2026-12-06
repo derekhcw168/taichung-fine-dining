@@ -242,7 +242,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetA
 window.addEventListener('hashchange',()=>{if(!D.length)return;load();st.shown=60;render(1)});
 /* mobile: filter bar is not sticky, offer a jump back */
 const tt=$('totop'),ttu=()=>{const f=$('filters');tt.hidden=getComputedStyle(f).position==='sticky'||f.getBoundingClientRect().bottom>0};addEventListener('scroll',ttu,{passive:true});addEventListener('resize',ttu);
-tt.addEventListener('click',()=>$('filters').scrollIntoView({behavior:'smooth'}));
+tt.addEventListener('click',()=>$('filters').scrollIntoView());
 }
 </script>
 </body>
