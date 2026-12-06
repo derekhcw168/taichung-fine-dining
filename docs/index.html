@@ -11,7 +11,7 @@
    IDEA: a sommelier's wine list: categories as tabbed sections, each house a ruled entry.
    PICTURE: the category ledger, a bar per cuisine that filters the list when tapped.
    COLOUR and TYPE: wine #6b1d2f band, white paper, coral accent; Noto Serif TC titles, Noto Sans TC body.
-   LAYOUT: band with title + ledger, sticky filter bar, card grid, red warning section at the end. */
+   LAYOUT: band with title + ledger, sticky filter bar, card grid, collapsed warning list in the footer. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--paper:light-dark(#faf7f7,#1d181a);--ink:light-dark(#1d1416,#f2ecee);--mute:light-dark(#6d5f63,#b3a5a9);--line:light-dark(#e7dfe1,#352c2f);--wine:#6b1d2f;--wine2:light-dark(#8c2a40,#c2566d);--acc:#ff6b4a;--red:light-dark(#c00000,#ff6b6b);--ok:light-dark(#1f7a5a,#5fd3a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -66,7 +66,7 @@ select{flex:0 1 auto}
 .btn{font:inherit;font-size:14px;border:1px solid var(--wine2);background:none;color:var(--wine2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 .pick{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:16px}
-.pick[hidden]{display:none}
+.pick[hidden]{display:none}body:has(.pick:not([hidden])){overflow:hidden}
 .pick .box{background:var(--bg);border-radius:14px;max-width:440px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .pick .box .card{border:0}
 .pick .row{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 12px}
@@ -75,22 +75,22 @@ select{flex:0 1 auto}
 .more{display:block;margin:20px auto 0;font:inherit;font-size:16px;padding:12px 26px;border-radius:999px;border:1px solid var(--wine2);background:none;color:var(--wine2);cursor:pointer;min-height:44px}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}.empty .btn{margin-top:12px}
 .totop{position:fixed;right:14px;bottom:18px;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.3)}.totop[hidden]{display:none}
-h2{font:700 clamp(24px,3vw,32px)/1.15 "Noto Serif TC",serif;margin:0 0 6px}
-.warnband{background:var(--paper);border-top:4px solid var(--red)}
+.fband{background:var(--paper);border-top:1px solid var(--line);padding-block:20px 28px}.fband .foot{margin:0 0 10px}
+#warn summary{display:inline-flex;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:40px;list-style:none}#warn summary::-webkit-details-marker{display:none}#warn summary::before{content:"▸";margin-right:6px;transition:transform .15s}#warn[open] summary::before{transform:rotate(90deg)}#warn[open] summary{margin-bottom:10px}#warn summary:hover{color:var(--ink);border-color:var(--wine2)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:500}
 td.s{color:var(--red);font-weight:700;white-space:nowrap}
 td.s.up{color:var(--wine2)}
 .foot{font-size:13px;color:var(--mute)}
-@media(max-width:600px){.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow input[type=search]{flex:1 1 100%}.frow select{flex:1 1 28%;padding-inline:6px;font-size:15px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute)}.stack td:empty{display:none}.stack,.stack tbody,.stack tr{display:block;width:100%}.stack tr{display:grid}td.s{white-space:normal}.stack td{overflow-wrap:anywhere}}
+@media(max-width:600px){.fband{padding-bottom:84px}.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow input[type=search]{flex:1 1 100%}.frow select{flex:1 1 28%;padding-inline:6px;font-size:15px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack,.stack tbody,.stack tr{display:block;width:100%}.stack tr{display:grid}td.s{white-space:normal}.stack td{overflow-wrap:anywhere}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band hero"><div class="wrap">
   <h1>台中高檔餐廳完整清單</h1>
-  <p class="sub">台中市全 29 區，晚餐人均含服務費 NT$1,000 以上。每家附菜單、食記、訂位與導航一鍵連結；營業狀態與營業時間取自 Google 地圖（2026/12 核實），停業與資訊不明者集中在頁尾避雷區。</p>
+  <p class="sub">台中市全 29 區，晚餐人均含服務費 NT$1,000 以上。每家附菜單、食記、訂位與導航一鍵連結；營業狀態與營業時間取自 Google 地圖（2026/12 核實），停業與資訊不明者收在頁尾「避雷名單」。</p>
   <div class="kpis" id="kpis"><div><b>…</b><span>載入資料中</span></div></div>
   <div class="ledger" id="ledger" aria-label="依類別篩選"></div>
 </div></header>
@@ -126,12 +126,13 @@ td.s.up{color:var(--wine2)}
   <button class="more" id="more" hidden>顯示更多</button>
 </div></main>
 
-<section class="band warnband" id="warn"><div class="wrap">
-  <h2>避雷區：停業、暫時關閉與未收錄</h2>
+<footer class="band fband"><div class="wrap">
+  <p class="foot">資料來源：Google 地圖「每人 NT$1,000+」篩選、2026 臺灣米其林指南、各店官網與 2026 媒體報導。「定位」與「適合場合」為整理者依類別與價位判斷；包廂、兒童、停車、開酒欄位僅填有證據者，其餘標「未查」。行政區欄位標「推定」者依地址判斷。</p>
+  <details id="warn"><summary>避雷名單<span id="wn"></span>・停業／暫停／未收錄</summary>
   <p class="foot">紅字為 Google 地圖或官方公告顯示停業／暫停；「未達門檻」為公開價格人均低於 NT$1,000 而不收錄。</p>
   <table class="stack"><thead><tr><th>店名</th><th>狀態</th><th>行政區</th><th>說明</th></tr></thead><tbody id="closed"></tbody></table>
-  <p class="foot" style="margin-top:22px">資料來源：Google 地圖「每人 NT$1,000+」篩選、2026 臺灣米其林指南、各店官網與 2026 媒體報導。「定位」與「適合場合」為整理者依類別與價位判斷；包廂、兒童、停車、開酒欄位僅填有證據者，其餘標「未查」。行政區欄位標「推定」者依地址判斷。</p>
-</div></section>
+  </details>
+</div></footer>
 <div class="pick" id="pick" hidden><div class="box"><div id="pickcard"></div><div class="row"><button class="btn" id="again">🎲 再抽一次</button><button class="btn pri" id="pclose">就這家</button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 <button class="btn pri totop" id="totop" hidden>⚙ 篩選</button>
@@ -193,7 +194,7 @@ function card(r){
   <div class="price">${esc(price)}</div>
   <div class="meta">Google ${esc(r.google_rating||'—')}${hasLunch(r)?' · 午間：'+esc(r.lunch_price||'有'):''}${r.private_room&&r.private_room!=='未查'?' · 包廂：'+esc(r.private_room):''}${r.kids&&r.kids!=='未查'?' · '+esc(r.kids):''}${r.phone?' · ☎ '+esc(r.phone):''}</div>
   ${hrs}
-  <div class="st${warn?' warn':''}">${warn?'⚠ 訂位前請確認｜':''}${esc(r.status)}</div>
+  <div class="st${warn?' warn':''}">${warn?'⚠ 訂位前請確認｜':''}${esc(String(r.status||'').replace(/^營業中（(.+?)）$/,'✓ 仍在營運（$1）'))}</div>
   ${r.notes?`<div class="note">${esc(r.notes)}</div>`:''}
   <div class="links">${r.menu_url?(([u,l])=>`<a class="menu" href="${esc(u)}" target="_blank" rel="noopener">📖 菜單 <small>${esc(l)}</small></a>`)(menuLink(r)):''}<a href="${esc(blogUrl(r))}" target="_blank" rel="noopener">📝 食記</a>${r.book_url?`<a href="${esc(r.book_url)}" target="_blank" rel="noopener">📅 訂位</a>`:''}${r.web?`<a href="${esc(r.web)}" target="_blank" rel="noopener">官網</a>`:''}<a href="${esc(r.gmaps)}" target="_blank" rel="noopener">地圖</a><a href="${esc(navUrl(r))}" target="_blank" rel="noopener">🧭 導航</a></div></article>`;
 }
@@ -218,6 +219,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   setInterval(()=>{kp();if(st.now||st.tonight)render()},300000);
 }).catch(()=>{$('count').textContent='資料載入失敗，請重新整理頁面。'});
 fetch('closed.json').then(r=>r.json()).then(c=>{
+  $('wn').textContent=`（${c.length}）`;
   $('closed').innerHTML=c.map(x=>`<tr><td>${esc(x.name)}</td><td class="s${x.status==='即將開幕'?' up':''}">${esc(x.status)}</td><td>${esc(x.district)}</td><td>${esc(x.note)}</td></tr>`).join('');
 }).catch(()=>{});
 $('ledger').addEventListener('click',e=>{const b=e.target.closest('.lrow');if(!b)return;st.cat=b.dataset.c;st.shown=60;render(1)});
