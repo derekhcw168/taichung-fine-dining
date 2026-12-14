@@ -3,7 +3,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 d=json.load(open('taichung_full_list.json',encoding='utf-8'))
 COLS=[('id','編號'),('name','餐廳名稱'),('category','主類別'),('tier','定位'),('district','行政區'),('address','地址'),('venue','飯店／商場'),('occasion','適合場合'),
- ('price_pp','晚餐人均（含服務費）'),('price_level','人均級距'),('price_basis','人均計算依據'),('price_src','價格來源'),('price_range','參考價格'),('rating','Google 評分'),('reviews','Google 評論數'),('awards_txt','米其林／500盤'),('honors','備註榮譽'),('lunch','平日午餐'),('private_room','包廂'),('kids','兒童'),
+ ('price_google','Google 每人消費'),('price_pp','人均（取中位）'),('price_level','人均級距'),('price_basis','人均計算依據'),('price_src','價格來源'),('price_range','參考價格'),('rating','Google 評分'),('reviews','Google 評論數'),('awards_txt','米其林／500盤'),('honors','備註榮譽'),('lunch','平日午餐'),('private_room','包廂'),('kids','兒童'),
  ('parking','停車'),('corkage','開酒（開瓶費）'),('status','營業狀態'),('booking_method','訂位方式'),('booking_lead','訂位難度'),('book_url','線上訂位'),('web','官網'),('menu_url','菜單連結'),('menu_src','菜單來源'),('blog','食記搜尋'),('phone','電話'),('hours_txt','營業時間'),('gmaps','Google 地圖'),('notes','備註'),('source','資料來源')]
 from urllib.parse import quote
 import re as _re

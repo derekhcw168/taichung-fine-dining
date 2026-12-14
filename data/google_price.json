@@ -1,0 +1,1462 @@
+{
+"TC-001": {
+"lo": 2000,
+"hi": null,
+"reports": 28
+},
+"TC-002": {
+"lo": 2000,
+"hi": null,
+"reports": 43
+},
+"TC-003": {
+"lo": 2000,
+"hi": null,
+"reports": 23
+},
+"TC-004": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-005": {
+"lo": 2000,
+"hi": null,
+"reports": 73
+},
+"TC-006": {
+"lo": 2000,
+"hi": null,
+"reports": 84
+},
+"TC-007": {
+"lo": 2000,
+"hi": null,
+"reports": 42
+},
+"TC-008": {
+"lo": 2000,
+"hi": null,
+"reports": 64
+},
+"TC-009": {
+"lo": 1200,
+"hi": 2000,
+"reports": 153
+},
+"TC-010": {
+"lo": 2000,
+"hi": null,
+"reports": 169
+},
+"TC-012": {
+"lo": 2000,
+"hi": null,
+"reports": 61
+},
+"TC-014": {
+"lo": 600,
+"hi": 1200,
+"reports": 91
+},
+"TC-015": {
+"lo": 800,
+"hi": 1600,
+"reports": 97
+},
+"TC-016": {
+"lo": 2000,
+"hi": null,
+"reports": 9
+},
+"TC-017": {
+"lo": 2000,
+"hi": null,
+"reports": 29
+},
+"TC-018": {
+"lo": 800,
+"hi": 1400,
+"reports": 13
+},
+"TC-019": {
+"lo": 800,
+"hi": 2000,
+"reports": 78
+},
+"TC-020": {
+"lo": 2000,
+"hi": null,
+"reports": 1849
+},
+"TC-021": {
+"lo": 2000,
+"hi": null,
+"reports": 40
+},
+"TC-022": {
+"lo": 2000,
+"hi": null,
+"reports": 9
+},
+"TC-023": {
+"lo": 1200,
+"hi": 2000,
+"reports": 14
+},
+"TC-024": {
+"lo": 1000,
+"hi": 1600,
+"reports": 45
+},
+"TC-025": {
+"lo": 2000,
+"hi": null,
+"reports": 44
+},
+"TC-026": {
+"lo": 1000,
+"hi": 2000,
+"reports": 41
+},
+"TC-027": {
+"lo": 1200,
+"hi": 2000,
+"reports": 32
+},
+"TC-028": {
+"lo": 2000,
+"hi": null,
+"reports": 11
+},
+"TC-029": {
+"lo": 1800,
+"hi": 2000,
+"reports": 12
+},
+"TC-030": {
+"lo": 2000,
+"hi": null,
+"reports": 10
+},
+"TC-031": {
+"lo": 400,
+"hi": 1200,
+"reports": 61
+},
+"TC-032": {
+"lo": 400,
+"hi": 1200,
+"reports": 2093
+},
+"TC-033": {
+"lo": 2000,
+"hi": null,
+"reports": 21
+},
+"TC-034": {
+"lo": 2000,
+"hi": null,
+"reports": 17
+},
+"TC-035": {
+"lo": 400,
+"hi": 1200,
+"reports": 62
+},
+"TC-036": {
+"lo": 1000,
+"hi": 1200,
+"reports": 13
+},
+"TC-037": {
+"lo": 1000,
+"hi": 1200,
+"reports": 37
+},
+"TC-038": {
+"lo": 2000,
+"hi": null,
+"reports": 56
+},
+"TC-039": {
+"lo": 600,
+"hi": 1800,
+"reports": 220
+},
+"TC-040": {
+"lo": 2000,
+"hi": null,
+"reports": 20
+},
+"TC-041": {
+"lo": 2000,
+"hi": null,
+"reports": 56
+},
+"TC-042": {
+"lo": 1200,
+"hi": 2000,
+"reports": 74
+},
+"TC-043": {
+"lo": 2000,
+"hi": null,
+"reports": 62
+},
+"TC-044": {
+"lo": 2000,
+"hi": null,
+"reports": 18
+},
+"TC-045": {
+"lo": 2000,
+"hi": null,
+"reports": 7
+},
+"TC-046": {
+"lo": 2000,
+"hi": null,
+"reports": 62
+},
+"TC-047": {
+"lo": 2000,
+"hi": null,
+"reports": 19
+},
+"TC-048": {
+"lo": 2000,
+"hi": null,
+"reports": 76
+},
+"TC-049": {
+"lo": 1000,
+"hi": 1200,
+"reports": 87
+},
+"TC-050": {
+"lo": 1000,
+"hi": 1600,
+"reports": 78
+},
+"TC-051": {
+"lo": 600,
+"hi": 1600,
+"reports": 54
+},
+"TC-052": {
+"lo": 2000,
+"hi": null,
+"reports": 12
+},
+"TC-053": {
+"lo": 2000,
+"hi": null,
+"reports": 13
+},
+"TC-054": {
+"lo": 600,
+"hi": 1400,
+"reports": 78
+},
+"TC-055": {
+"lo": 2000,
+"hi": null,
+"reports": 12
+},
+"TC-056": {
+"lo": 800,
+"hi": 1600,
+"reports": 9
+},
+"TC-057": {
+"lo": 1600,
+"hi": 1800,
+"reports": 38
+},
+"TC-058": {
+"lo": 400,
+"hi": 1400,
+"reports": 19
+},
+"TC-059": {
+"lo": 2000,
+"hi": null,
+"reports": 43
+},
+"TC-060": {
+"lo": 1800,
+"hi": null,
+"reports": 37
+},
+"TC-061": {
+"lo": 2000,
+"hi": null,
+"reports": 25
+},
+"TC-062": {
+"lo": 400,
+"hi": 1200,
+"reports": 38
+},
+"TC-063": {
+"lo": 800,
+"hi": 2000,
+"reports": 48
+},
+"TC-064": {
+"lo": 2000,
+"hi": null,
+"reports": 7
+},
+"TC-065": {
+"lo": 600,
+"hi": 1400,
+"reports": 121
+},
+"TC-066": {
+"lo": 1000,
+"hi": 2000,
+"reports": 44
+},
+"TC-067": {
+"lo": 400,
+"hi": 1200,
+"reports": 20
+},
+"TC-068": {
+"lo": 400,
+"hi": 1200,
+"reports": 68
+},
+"TC-069": {
+"lo": 600,
+"hi": 1400,
+"reports": 21
+},
+"TC-070": {
+"lo": 1000,
+"hi": 1200,
+"reports": 8
+},
+"TC-071": {
+"lo": 2000,
+"hi": null,
+"reports": 39
+},
+"TC-072": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-073": {
+"lo": 2000,
+"hi": null,
+"reports": 22
+},
+"TC-074": {
+"lo": 400,
+"hi": 1200,
+"reports": 37
+},
+"TC-075": {
+"lo": 2000,
+"hi": null,
+"reports": 29
+},
+"TC-076": {
+"lo": 2000,
+"hi": null,
+"reports": 19
+},
+"TC-077": {
+"lo": 2000,
+"hi": null,
+"reports": 9
+},
+"TC-078": {
+"lo": 2000,
+"hi": null,
+"reports": 16
+},
+"TC-079": {
+"lo": 2000,
+"hi": null,
+"reports": 111
+},
+"TC-080": {
+"lo": 1200,
+"hi": 1400,
+"reports": 10
+},
+"TC-081": {
+"lo": 2000,
+"hi": null,
+"reports": 19
+},
+"TC-082": {
+"lo": 1600,
+"hi": 1800,
+"reports": 45
+},
+"TC-083": {
+"lo": 400,
+"hi": 1200,
+"reports": 77
+},
+"TC-084": {
+"lo": 2000,
+"hi": null,
+"reports": 18
+},
+"TC-085": {
+"lo": 800,
+"hi": 1600,
+"reports": 42
+},
+"TC-086": {
+"lo": 2000,
+"hi": null,
+"reports": 10
+},
+"TC-087": {
+"lo": 400,
+"hi": 1200,
+"reports": 20
+},
+"TC-088": {
+"lo": 2000,
+"hi": null,
+"reports": 30
+},
+"TC-089": {
+"lo": 2000,
+"hi": null,
+"reports": 14
+},
+"TC-090": {
+"lo": 600,
+"hi": 1600,
+"reports": 19
+},
+"TC-091": {
+"lo": 2000,
+"hi": null,
+"reports": 111
+},
+"TC-093": {
+"lo": 2000,
+"hi": null,
+"reports": 22
+},
+"TC-094": {
+"lo": 2000,
+"hi": null,
+"reports": 12
+},
+"TC-095": {
+"lo": 2000,
+"hi": null,
+"reports": 23
+},
+"TC-096": {
+"lo": 600,
+"hi": 1400,
+"reports": 70
+},
+"TC-097": {
+"lo": 2000,
+"hi": null,
+"reports": 14
+},
+"TC-098": {
+"lo": 2000,
+"hi": null,
+"reports": 12
+},
+"TC-099": {
+"lo": 2000,
+"hi": null,
+"reports": 20
+},
+"TC-100": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-101": {
+"lo": 2000,
+"hi": null,
+"reports": 11
+},
+"TC-102": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-103": {
+"lo": 2000,
+"hi": null,
+"reports": 14
+},
+"TC-104": {
+"lo": 2000,
+"hi": null,
+"reports": 11
+},
+"TC-105": {
+"lo": 2000,
+"hi": null,
+"reports": 72
+},
+"TC-106": {
+"lo": 2000,
+"hi": null,
+"reports": 21
+},
+"TC-107": {
+"lo": 2000,
+"hi": null,
+"reports": 21
+},
+"TC-108": {
+"lo": 2000,
+"hi": null,
+"reports": 27
+},
+"TC-109": {
+"lo": 1200,
+"hi": 1400,
+"reports": 56
+},
+"TC-110": {
+"lo": 2000,
+"hi": null,
+"reports": 69
+},
+"TC-111": {
+"lo": 2000,
+"hi": null,
+"reports": 146
+},
+"TC-112": {
+"lo": 2000,
+"hi": null,
+"reports": 85
+},
+"TC-114": {
+"lo": 2000,
+"hi": null,
+"reports": 13
+},
+"TC-115": {
+"lo": 2000,
+"hi": null,
+"reports": 56
+},
+"TC-116": {
+"lo": 2000,
+"hi": null,
+"reports": 92
+},
+"TC-117": {
+"lo": 2000,
+"hi": null,
+"reports": 74
+},
+"TC-119": {
+"lo": 2000,
+"hi": null,
+"reports": 147
+},
+"TC-120": {
+"lo": 2000,
+"hi": null,
+"reports": 54
+},
+"TC-121": {
+"lo": 2000,
+"hi": null,
+"reports": 374
+},
+"TC-122": {
+"lo": 2000,
+"hi": null,
+"reports": 72
+},
+"TC-123": {
+"lo": 600,
+"hi": 1200,
+"reports": 163
+},
+"TC-124": {
+"lo": 800,
+"hi": 1800,
+"reports": 186
+},
+"TC-125": {
+"lo": 1000,
+"hi": 1800,
+"reports": 222
+},
+"TC-126": {
+"lo": 2000,
+"hi": null,
+"reports": 20
+},
+"TC-128": {
+"lo": 1200,
+"hi": 1400,
+"reports": 416
+},
+"TC-129": {
+"lo": 1200,
+"hi": 1400,
+"reports": 526
+},
+"TC-130": {
+"lo": 1400,
+"hi": 1800,
+"reports": 168
+},
+"TC-131": {
+"lo": 2000,
+"hi": null,
+"reports": 51
+},
+"TC-132": {
+"lo": 600,
+"hi": 1400,
+"reports": 646
+},
+"TC-133": {
+"lo": 1600,
+"hi": 1800,
+"reports": 85
+},
+"TC-134": {
+"lo": 2000,
+"hi": null,
+"reports": 205
+},
+"TC-135": {
+"lo": 2000,
+"hi": null,
+"reports": 124
+},
+"TC-136": {
+"lo": 1800,
+"hi": 2000,
+"reports": 1430
+},
+"TC-137": {
+"lo": 2000,
+"hi": null,
+"reports": 29
+},
+"TC-138": {
+"lo": 2000,
+"hi": null,
+"reports": 95
+},
+"TC-139": {
+"lo": 2000,
+"hi": null,
+"reports": 81
+},
+"TC-140": {
+"lo": 2000,
+"hi": null,
+"reports": 61
+},
+"TC-141": {
+"lo": 2000,
+"hi": null,
+"reports": 16
+},
+"TC-142": {
+"lo": 2000,
+"hi": null,
+"reports": 124
+},
+"TC-143": {
+"lo": 2000,
+"hi": null,
+"reports": 11
+},
+"TC-144": {
+"lo": 2000,
+"hi": null,
+"reports": 17
+},
+"TC-145": {
+"lo": 800,
+"hi": 1800,
+"reports": 106
+},
+"TC-146": {
+"lo": 1800,
+"hi": 2000,
+"reports": 288
+},
+"TC-147": {
+"lo": 2000,
+"hi": null,
+"reports": 133
+},
+"TC-148": {
+"lo": 2000,
+"hi": null,
+"reports": 88
+},
+"TC-149": {
+"lo": 2000,
+"hi": null,
+"reports": 213
+},
+"TC-150": {
+"lo": 2000,
+"hi": null,
+"reports": 1203
+},
+"TC-152": {
+"lo": 2000,
+"hi": null,
+"reports": 101
+},
+"TC-153": {
+"lo": 2000,
+"hi": null,
+"reports": 137
+},
+"TC-154": {
+"lo": 2000,
+"hi": null,
+"reports": 77
+},
+"TC-155": {
+"lo": 2000,
+"hi": null,
+"reports": 113
+},
+"TC-156": {
+"lo": 800,
+"hi": 2000,
+"reports": 313
+},
+"TC-157": {
+"lo": 1000,
+"hi": 1800,
+"reports": 4532
+},
+"TC-158": {
+"lo": 2000,
+"hi": null,
+"reports": 12
+},
+"TC-159": {
+"lo": 2000,
+"hi": null,
+"reports": 93
+},
+"TC-160": {
+"lo": 1000,
+"hi": 2000,
+"reports": 163
+},
+"TC-162": {
+"lo": 2000,
+"hi": null,
+"reports": 205
+},
+"TC-163": {
+"lo": 2000,
+"hi": null,
+"reports": 212
+},
+"TC-164": {
+"lo": 2000,
+"hi": null,
+"reports": 303
+},
+"TC-165": {
+"lo": 2000,
+"hi": null,
+"reports": 262
+},
+"TC-166": {
+"lo": 2000,
+"hi": null,
+"reports": 34
+},
+"TC-167": {
+"lo": 800,
+"hi": 1600,
+"reports": 54
+},
+"TC-168": {
+"lo": 1000,
+"hi": 2000,
+"reports": 691
+},
+"TC-169": {
+"lo": 800,
+"hi": 2000,
+"reports": 481
+},
+"TC-170": {
+"lo": 800,
+"hi": 2000,
+"reports": 1523
+},
+"TC-171": {
+"lo": 1000,
+"hi": 2000,
+"reports": 1243
+},
+"TC-172": {
+"lo": 800,
+"hi": 2000,
+"reports": 606
+},
+"TC-173": {
+"lo": 800,
+"hi": 2000,
+"reports": 16
+},
+"TC-174": {
+"lo": 2000,
+"hi": null,
+"reports": 111
+},
+"TC-175": {
+"lo": 600,
+"hi": 1600,
+"reports": 29
+},
+"TC-177": {
+"lo": 1600,
+"hi": 1800,
+"reports": 778
+},
+"TC-178": {
+"lo": 800,
+"hi": 2000,
+"reports": 578
+},
+"TC-179": {
+"lo": 2000,
+"hi": null,
+"reports": 306
+},
+"TC-181": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-182": {
+"lo": 800,
+"hi": 1800,
+"reports": 2211
+},
+"TC-183": {
+"lo": 1000,
+"hi": 2000,
+"reports": 1442
+},
+"TC-184": {
+"lo": 800,
+"hi": 1600,
+"reports": 1695
+},
+"TC-185": {
+"lo": 800,
+"hi": 1800,
+"reports": 2862
+},
+"TC-186": {
+"lo": 1200,
+"hi": 2000,
+"reports": 211
+},
+"TC-187": {
+"lo": 2000,
+"hi": null,
+"reports": 194
+},
+"TC-188": {
+"lo": 1000,
+"hi": 1800,
+"reports": 135
+},
+"TC-189": {
+"lo": 1000,
+"hi": 1800,
+"reports": 135
+},
+"TC-190": {
+"lo": 600,
+"hi": 1400,
+"reports": 508
+},
+"TC-191": {
+"lo": 800,
+"hi": 1600,
+"reports": 78
+},
+"TC-192": {
+"lo": 800,
+"hi": 1600,
+"reports": 73
+},
+"TC-193": {
+"lo": 2000,
+"hi": null,
+"reports": 40
+},
+"TC-194": {
+"lo": 2000,
+"hi": null,
+"reports": 54
+},
+"TC-195": {
+"lo": 2000,
+"hi": null,
+"reports": 14
+},
+"TC-197": {
+"lo": 2000,
+"hi": null,
+"reports": 87
+},
+"TC-198": {
+"lo": 600,
+"hi": 1600,
+"reports": 673
+},
+"TC-200": {
+"lo": 400,
+"hi": 1200,
+"reports": 74
+},
+"TC-201": {
+"lo": 600,
+"hi": 1600,
+"reports": 690
+},
+"TC-202": {
+"lo": 800,
+"hi": 1600,
+"reports": 3491
+},
+"TC-203": {
+"lo": 600,
+"hi": 1600,
+"reports": 1111
+},
+"TC-204": {
+"lo": 2000,
+"hi": null,
+"reports": 18
+},
+"TC-205": {
+"lo": 2000,
+"hi": null,
+"reports": 17
+},
+"TC-206": {
+"lo": 2000,
+"hi": null,
+"reports": 66
+},
+"TC-207": {
+"lo": 2000,
+"hi": null,
+"reports": 15
+},
+"TC-208": {
+"lo": 800,
+"hi": 2000,
+"reports": 136
+},
+"TC-209": {
+"lo": 600,
+"hi": 1600,
+"reports": 120
+},
+"TC-210": {
+"lo": 600,
+"hi": 1200,
+"reports": 32
+},
+"TC-211": {
+"lo": 2000,
+"hi": null,
+"reports": 18
+},
+"TC-212": {
+"lo": 2000,
+"hi": null,
+"reports": 17
+},
+"TC-213": {
+"lo": 600,
+"hi": 1400,
+"reports": 692
+},
+"TC-214": {
+"lo": 2000,
+"hi": null,
+"reports": 16
+},
+"TC-215": {
+"lo": 600,
+"hi": 1400,
+"reports": 435
+},
+"TC-216": {
+"lo": 600,
+"hi": 1600,
+"reports": 15
+},
+"TC-217": {
+"lo": 600,
+"hi": 1200,
+"reports": 167
+},
+"TC-218": {
+"lo": 400,
+"hi": 1200,
+"reports": 149
+},
+"TC-219": {
+"lo": 400,
+"hi": 1200,
+"reports": 197
+},
+"TC-220": {
+"lo": 400,
+"hi": 1200,
+"reports": 313
+},
+"TC-221": {
+"lo": 600,
+"hi": 1400,
+"reports": 157
+},
+"TC-222": {
+"lo": 600,
+"hi": 1400,
+"reports": 234
+},
+"TC-223": {
+"lo": 400,
+"hi": 1200,
+"reports": 199
+},
+"TC-224": {
+"lo": 600,
+"hi": 1200,
+"reports": 247
+},
+"TC-225": {
+"lo": 400,
+"hi": 1200,
+"reports": 1009
+},
+"TC-226": {
+"lo": 400,
+"hi": 1200,
+"reports": 483
+},
+"TC-228": {
+"lo": 800,
+"hi": 1600,
+"reports": 52
+},
+"TC-229": {
+"lo": 2000,
+"hi": null,
+"reports": 48
+},
+"TC-230": {
+"lo": 2000,
+"hi": null,
+"reports": 189
+},
+"TC-231": {
+"lo": 800,
+"hi": 1000,
+"reports": 82
+},
+"TC-232": {
+"lo": 600,
+"hi": 1200,
+"reports": 48
+},
+"TC-233": {
+"lo": 1000,
+"hi": 1200,
+"reports": 47
+},
+"TC-235": {
+"lo": 800,
+"hi": 2000,
+"reports": 421
+},
+"TC-237": {
+"lo": 600,
+"hi": 1600,
+"reports": 61
+},
+"TC-238": {
+"lo": 2000,
+"hi": null,
+"reports": 56
+},
+"TC-239": {
+"lo": 600,
+"hi": 1200,
+"reports": 94
+},
+"TC-240": {
+"lo": 800,
+"hi": 2000,
+"reports": 135
+},
+"TC-241": {
+"lo": 400,
+"hi": 1200,
+"reports": 78
+},
+"TC-242": {
+"lo": 1800,
+"hi": 2000,
+"reports": 21
+},
+"TC-243": {
+"lo": 800,
+"hi": 1600,
+"reports": 53
+},
+"TC-244": {
+"lo": 2000,
+"hi": null,
+"reports": 4
+},
+"TC-245": {
+"lo": 600,
+"hi": 1400,
+"reports": 27
+},
+"TC-246": {
+"lo": 2000,
+"hi": null,
+"reports": 225
+},
+"TC-247": {
+"lo": 1000,
+"hi": 2000,
+"reports": 75
+},
+"TC-248": {
+"lo": 2000,
+"hi": null,
+"reports": 372
+},
+"TC-249": {
+"lo": 2000,
+"hi": null,
+"reports": 285
+},
+"TC-250": {
+"lo": 2000,
+"hi": null,
+"reports": 8
+},
+"TC-251": {
+"lo": 2000,
+"hi": null,
+"reports": 57
+},
+"TC-252": {
+"lo": 2000,
+"hi": null,
+"reports": 68
+},
+"TC-253": {
+"lo": 2000,
+"hi": null,
+"reports": 26
+},
+"TC-254": {
+"lo": 2000,
+"hi": null,
+"reports": 63
+},
+"TC-255": {
+"lo": 600,
+"hi": 1400,
+"reports": 266
+},
+"TC-256": {
+"lo": 600,
+"hi": 1200,
+"reports": 27
+},
+"TC-257": {
+"lo": 400,
+"hi": 1200,
+"reports": 428
+},
+"TC-258": {
+"lo": 600,
+"hi": 1200,
+"reports": 89
+},
+"TC-259": {
+"lo": 1000,
+"hi": 2000,
+"reports": 275
+},
+"TC-260": {
+"lo": 1400,
+"hi": 1600,
+"reports": 8
+},
+"TC-261": {
+"lo": 400,
+"hi": 1000,
+"reports": 164
+},
+"TC-263": {
+"lo": 1400,
+"hi": 2000,
+"reports": 832
+},
+"TC-264": {
+"lo": 800,
+"hi": 1600,
+"reports": 187
+},
+"TC-265": {
+"lo": 800,
+"hi": 1400,
+"reports": 163
+},
+"TC-266": {
+"lo": 1200,
+"hi": 1400,
+"reports": 1692
+},
+"TC-267": {
+"lo": 1000,
+"hi": 1600,
+"reports": 398
+},
+"TC-268": {
+"lo": 1000,
+"hi": 1200,
+"reports": 87
+},
+"TC-269": {
+"lo": 800,
+"hi": 1200,
+"reports": 119
+},
+"TC-270": {
+"lo": 1200,
+"hi": 2000,
+"reports": 581
+},
+"TC-271": {
+"lo": 800,
+"hi": 1200,
+"reports": 413
+},
+"TC-272": {
+"lo": 1000,
+"hi": 1200,
+"reports": 7
+},
+"TC-273": {
+"lo": 1000,
+"hi": 1200,
+"reports": 1026
+},
+"TC-274": {
+"lo": 1000,
+"hi": 1200,
+"reports": 394
+},
+"TC-275": {
+"lo": 400,
+"hi": 1200,
+"reports": 23
+},
+"TC-276": {
+"lo": 600,
+"hi": 1400,
+"reports": 35
+},
+"TC-277": {
+"lo": 400,
+"hi": 1400,
+"reports": 7
+},
+"TC-278": {
+"lo": 1000,
+"hi": 1200,
+"reports": 8
+},
+"TC-279": {
+"lo": 800,
+"hi": 1600,
+"reports": 12
+},
+"TC-280": {
+"lo": 600,
+"hi": 1200,
+"reports": 16
+},
+"TC-281": {
+"lo": 2000,
+"hi": null,
+"reports": 15
+},
+"TC-282": {
+"lo": 2000,
+"hi": null,
+"reports": 9
+},
+"TC-283": {
+"lo": 400,
+"hi": 1200,
+"reports": 86
+},
+"TC-284": {
+"lo": 400,
+"hi": 1200,
+"reports": 18
+},
+"TC-285": {
+"lo": 400,
+"hi": 1200,
+"reports": 38
+},
+"TC-286": {
+"lo": 600,
+"hi": 1400,
+"reports": 12
+},
+"TC-287": {
+"lo": 1200,
+"hi": 1400,
+"reports": 13
+},
+"TC-288": {
+"lo": 2000,
+"hi": null,
+"reports": 44
+},
+"TC-289": {
+"lo": 400,
+"hi": 1200,
+"reports": 356
+},
+"TC-290": {
+"lo": 2000,
+"hi": null,
+"reports": 40
+},
+"TC-291": {
+"lo": 200,
+"hi": 1400,
+"reports": 34
+},
+"TC-292": {
+"lo": 1000,
+"hi": 1200,
+"reports": 15
+},
+"TC-293": {
+"lo": 800,
+"hi": 1000,
+"reports": 9
+},
+"TC-294": {
+"lo": 600,
+"hi": 1200,
+"reports": 88
+},
+"TC-295": {
+"lo": 2000,
+"hi": null,
+"reports": 47
+},
+"TC-296": {
+"lo": 600,
+"hi": 1200,
+"reports": 28
+},
+"TC-297": {
+"lo": 400,
+"hi": 1000,
+"reports": 61
+},
+"TC-298": {
+"lo": 600,
+"hi": 1400,
+"reports": 64
+},
+"TC-299": {
+"lo": 600,
+"hi": 1800,
+"reports": 47
+},
+"TC-300": {
+"lo": 200,
+"hi": 1200,
+"reports": 12
+},
+"TC-301": {
+"lo": 600,
+"hi": 1200,
+"reports": 47
+},
+"TC-302": {
+"lo": 2000,
+"hi": null,
+"reports": 30
+},
+"TC-304": {
+"lo": 400,
+"hi": 1200,
+"reports": 107
+},
+"TC-305": {
+"lo": 600,
+"hi": 1200,
+"reports": 114
+},
+"TC-306": {
+"lo": 600,
+"hi": 1400,
+"reports": 24
+},
+"TC-307": {
+"lo": 1800,
+"hi": 2000,
+"reports": 160
+},
+"TC-308": {
+"lo": 1200,
+"hi": 1400,
+"reports": 81
+},
+"TC-309": {
+"lo": 400,
+"hi": 1200,
+"reports": 79
+}
+}

@@ -95,7 +95,7 @@ td.s.ex{color:var(--mute);font-weight:500}
 <body>
 <header class="band hero"><div class="wrap">
   <h1>台中高檔餐廳完整清單</h1>
-  <p class="sub">台中市全 29 區，晚餐人均含服務費 NT$1,000 以上（人均＝最低晚餐套餐 +10% 服務費，逐家實查）。附 Google 評分、米其林／500盤榮譽、包廂、兒童、開酒與訂位難度；停業與未達門檻者收在頁尾「避雷名單」。</p>
+  <p class="sub">台中市全 29 區，人均 NT$1,000 以上（人均＝Google 地圖使用者回報「每人消費金額」區間中位）。附 Google 評分、米其林／500盤榮譽、包廂、兒童、開酒與訂位難度；停業與未達門檻者收在頁尾「避雷名單」。</p>
   <div class="kpis" id="kpis"><div><b>…</b><span>載入資料中</span></div></div>
   <div class="ledger" id="ledger" aria-label="依類別篩選"></div>
 </div></header>
@@ -103,7 +103,7 @@ td.s.ex{color:var(--mute);font-weight:500}
 <div class="filters" id="filters"><div class="frow">
   <input type="search" id="q" placeholder="搜尋店名、地址、菜系（空格＝多關鍵字）" aria-label="搜尋">
   <select id="dist" aria-label="行政區"><option value="">全部行政區</option></select>
-  <select id="price" aria-label="價位"><option value="">全部人均</option><option value="1">NT$1,000–1,999</option><option value="2">NT$2,000–2,999</option><option value="3">NT$3,000–4,999</option><option value="5">NT$5,000+</option><option value="u">人均未知</option></select>
+  <select id="price" aria-label="價位"><option value="">全部人均</option><option value="1">NT$1,000–1,999</option><option value="2">NT$2,000–2,999</option><option value="3">NT$3,000–4,999</option><option value="5">NT$5,000+</option></select>
   <select id="aw" aria-label="榮譽"><option value="">全部榮譽</option><option value="any">有任一榮譽</option><option value="star">米其林星級</option><option value="sel">米其林入選</option><option value="500">500盤</option></select>
   <select id="sort" aria-label="排序"><option value="id">依類別</option><option value="rating">Google 評分高→低</option><option value="reviews">評論數多→少</option><option value="pa">人均低→高</option><option value="pd">人均高→低</option><option value="dist">距離近→遠</option></select>
 </div>
@@ -137,9 +137,9 @@ td.s.ex{color:var(--mute);font-weight:500}
 </div></main>
 
 <footer class="band fband"><div class="wrap">
-  <p class="foot">資料來源：Google 地圖「每人 NT$1,000+」篩選與商家資料（2026/12/06）、Google 搜尋 AI 摘要與 Google 地圖使用者回報價位（2026/12/14 逐家人工審核）、米其林指南台灣 2026、500盤 2026。人均＝最低晚餐套餐 +10% 服務費；無套餐者取人均區間中位，或 Google 使用者回報區間中位；「接近門檻」＝人均 ≤ NT$1,100。包廂、兒童、開酒查無公開資訊者標「未公開」；「需提前 ≥1 個月」＝有每月固定日開放次月訂位、一位難求等紀錄。價位與規定以店家當期公告為準。</p>
+  <p class="foot">資料來源：Google 地圖「每人 NT$1,000+」篩選與商家資料（2026/12/06）、Google 搜尋 AI 摘要與 Google 地圖使用者回報價位（2026/12/14 逐家人工審核）、米其林指南台灣 2026、500盤 2026。人均＝Google 地圖使用者回報「每人消費金額」區間中位（2026/12/14 逐家擷取）；Google 只標「超過 NT$2,000」者，以菜單晚餐套餐 +10% 服務費細分 2–3k／3–5k／5k+；Google 無資料者（少數）沿用菜單估算；「接近門檻」＝人均 ≤ NT$1,100。包廂、兒童、開酒查無公開資訊者標「未公開」；「需提前 ≥1 個月」＝有每月固定日開放次月訂位、一位難求等紀錄。價位與規定以店家當期公告為準。</p>
   <details id="warn"><summary>避雷名單<span id="wn"></span>・停業／暫停／未收錄</summary>
-  <p class="foot">紅字為 Google 地圖、官方公告或多方紀錄顯示停業／暫停；灰字「未達門檻」為實查人均（含服務費）低於 NT$1,000 而不收錄。</p>
+  <p class="foot">紅字為 Google 地圖、官方公告或多方紀錄顯示停業／暫停；灰字「未達門檻」為 Google 地圖每人消費區間中位低於 NT$1,000 而不收錄。</p>
   <table class="stack"><thead><tr><th>店名</th><th>狀態</th><th>行政區</th><th>說明</th></tr></thead><tbody id="closed"></tbody></table>
   </details>
 </div></footer>
@@ -162,7 +162,7 @@ const kidOK=r=>/^可/.test(r.kids||'');
 const byoOK=r=>!!r.corkage&&!/^(未公開|謝絕)/.test(r.corkage);
 const hard=r=>(r.booking_lead||'')!=='一般'&&!!r.booking_lead;
 const awOK=(r,v)=>{const a=(r.awards||[]).join(' ');return v==='any'?!!a:v==='star'?/米其林.星/.test(a):v==='sel'?/米其林入選|必比登/.test(a):v==='500'?/500盤/.test(a):true};
-const ppTxt=r=>r.price_pp?`人均 NT$${r.price_pp.toLocaleString('en-US')}`:'人均未知';
+const ppTxt=r=>r.price_google?`Google 每人 ${r.price_google}`:r.price_pp?`人均 NT$${r.price_pp.toLocaleString('en-US')}（菜單估算）`:'人均未知';
 const hasLunch=r=>/^有/.test(r.lunch||'');
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/臺/g,'台');
 const pcls=r=>{const p=r.price_pp;if(!p)return'u';return p<2000?'1':p<3000?'2':p<5000?'3':'5'};
@@ -208,7 +208,7 @@ function card(r){
   return `<article class="card"><button class="fav ${f}" data-id="${esc(r.id)}" title="點一下：想去 → 去過 → 取消" aria-label="收藏">${f==='been'?'✓':f==='want'?'♥':'♡'}</button><h3>${esc(r.name)}</h3>
   <div class="meta">${esc(r.category)} · ${esc(r.district)}${r.district_verified===false?'（推定）':''} · ${esc(r.address)}${r.venue&&r.venue!=='獨立餐廳'?' · '+esc(r.venue):''}${d<Infinity?` · <span class="dist">${d.toFixed(1)} km</span>`:''}</div>
   <div class="tags"><span class="tag${r.tier==='高檔精緻'?' t1':''}">${esc(r.tier)}</span>${(r.awards||[]).map(a=>`<span class="tag aw${/500盤/.test(a)?' p5':''}">${esc(a)}</span>`).join('')}${occ}${r.price_near?'<span class="tag near">接近門檻</span>':''}</div>
-  <div class="price">${esc(ppTxt(r))}${r.price_pp?'<span class="basis">（含服務費）</span>':''} <span class="basis">· ${esc(r.price_level||'')}</span><br><span class="basis">${esc(r.price_basis||'')}${r.price_src?'｜來源：'+esc(r.price_src):''}</span></div>
+  <div class="price">${esc(ppTxt(r))} <span class="basis">· ${esc(r.price_level||'')}</span><br><span class="basis">${esc(r.price_basis||'')}${r.price_src?'｜來源：'+esc(r.price_src):''}</span></div>
   <div class="meta">Google ★ ${r.rating?esc(r.rating.toFixed(1))+'（'+esc(r.reviews.toLocaleString('en-US'))+' 則）':'—'}${hasLunch(r)?' · 午間：'+esc(r.lunch_price||'有'):''}${r.phone?' · ☎ '+esc(r.phone):''}</div>
   <dl class="facts"><dt>訂位</dt><dd${hard(r)?' class="hard"':''}>${esc(r.booking_method||'—')}${hard(r)?'・需提前 ≥1 個月':''}</dd><dt>包廂</dt><dd>${esc(r.private_room||'—')}</dd><dt>兒童</dt><dd>${esc(r.kids||'—')}</dd><dt>開酒</dt><dd>${esc(r.corkage||'—')}</dd></dl>
   ${hrs}
@@ -231,8 +231,8 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;load();
   const ds=[...new Set(D.map(r=>r.district))].sort((a,b)=>D.filter(r=>r.district===b).length-D.filter(r=>r.district===a).length);
   $('dist').innerHTML+=ds.map(x=>`<option>${esc(x)}</option>`).join('');
-  const top=D.filter(r=>(r.awards||[]).length).length,mn=D.filter(r=>r.price_pp).length;
-  const kp=()=>{$('kpis').innerHTML=[[D.length,'家收錄'],[top,'家米其林／500盤'],[mn,'家實測人均'],[D.filter(r=>openNow(r)).length,'家此刻營業中']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+  const top=D.filter(r=>(r.awards||[]).length).length,mn=D.filter(r=>r.price_google).length;
+  const kp=()=>{$('kpis').innerHTML=[[D.length,'家收錄'],[top,'家米其林／500盤'],[mn,'家有 Google 人均'],[D.filter(r=>openNow(r)).length,'家此刻營業中']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
   kp();render();
   setInterval(()=>{kp();if(st.now||st.tonight)render()},300000);
 }).catch(()=>{$('count').textContent='資料載入失敗，請重新整理頁面。'});
