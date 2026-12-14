@@ -47,6 +47,10 @@ select{flex:0 1 auto}
 .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .tag.t1{background:var(--wine);color:#fff;border-color:var(--wine)}
 .tag.occ{border-color:var(--wine2);color:var(--wine2)}
+.tag.aw{background:#b8860b;border-color:#b8860b;color:#fff;font-weight:700}.tag.aw.p5{background:var(--acc);border-color:var(--acc)}
+.tag.near{border-color:var(--red);color:var(--red)}
+.basis{font-size:12px;color:var(--mute);font-weight:400}
+.facts{font-size:13px;display:grid;grid-template-columns:3.2em 1fr;gap:2px 8px}.facts dt{color:var(--mute)}.facts dd{margin:0}.facts .hard{color:var(--red);font-weight:700}
 .price{font-weight:700;white-space:normal}
 .st{font-size:13px;color:var(--ok)}
 .st.warn{color:var(--red);font-weight:700}
@@ -82,15 +86,16 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertic
 th{font-size:13px;color:var(--mute);font-weight:500}
 td.s{color:var(--red);font-weight:700;white-space:nowrap}
 td.s.up{color:var(--wine2)}
+td.s.ex{color:var(--mute);font-weight:500}
 .foot{font-size:13px;color:var(--mute)}
-@media(max-width:600px){.fband{padding-bottom:84px}.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow input[type=search]{flex:1 1 100%}.frow select{flex:1 1 28%;padding-inline:6px;font-size:15px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack,.stack tbody,.stack tr{display:block;width:100%}.stack tr{display:grid}td.s{white-space:normal}.stack td{overflow-wrap:anywhere}}
+@media(max-width:600px){.fband{padding-bottom:84px}.filters{position:static}.ledger{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-inline:-4px}.ledger::-webkit-scrollbar{display:none}.lrow{display:inline-flex;flex:0 0 auto;gap:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}.lrow .bar{display:none}.lrow em{opacity:.8}.sub{font-size:14px;margin-bottom:14px}.kpis{margin-bottom:14px}.crow,.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-4px;padding-inline:4px}.crow::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}.crow>*,.tools>*{flex:0 0 auto;white-space:nowrap}.frow input[type=search]{flex:1 1 100%}.frow select{flex:1 1 45%;padding-inline:6px;font-size:15px}.filters{padding-block:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack,.stack tbody,.stack tr{display:block;width:100%}.stack tr{display:grid}td.s{white-space:normal}.stack td{overflow-wrap:anywhere}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band hero"><div class="wrap">
   <h1>台中高檔餐廳完整清單</h1>
-  <p class="sub">台中市全 29 區，晚餐人均含服務費 NT$1,000 以上。每家附菜單、食記、訂位與導航一鍵連結；營業狀態與營業時間取自 Google 地圖（2026/12 核實），停業與資訊不明者收在頁尾「避雷名單」。</p>
+  <p class="sub">台中市全 29 區，晚餐人均含服務費 NT$1,000 以上（人均＝最低晚餐套餐 +10% 服務費，逐家實查）。附 Google 評分、米其林／500盤榮譽、包廂、兒童、開酒與訂位難度；停業與未達門檻者收在頁尾「避雷名單」。</p>
   <div class="kpis" id="kpis"><div><b>…</b><span>載入資料中</span></div></div>
   <div class="ledger" id="ledger" aria-label="依類別篩選"></div>
 </div></header>
@@ -98,8 +103,9 @@ td.s.up{color:var(--wine2)}
 <div class="filters" id="filters"><div class="frow">
   <input type="search" id="q" placeholder="搜尋店名、地址、菜系（空格＝多關鍵字）" aria-label="搜尋">
   <select id="dist" aria-label="行政區"><option value="">全部行政區</option></select>
-  <select id="price" aria-label="價位"><option value="">全部價位</option><option value="1">$$ 1,000–1,999</option><option value="2">$$$ 2,000–3,499</option><option value="3">$$$$ 3,500+</option><option value="0">1,000+ 未細分</option></select>
-  <select id="sort" aria-label="排序"><option value="id">依類別</option><option value="rating">Google 評分高→低</option><option value="reviews">評論數多→少</option><option value="dist">距離近→遠</option></select>
+  <select id="price" aria-label="價位"><option value="">全部人均</option><option value="1">NT$1,000–1,999</option><option value="2">NT$2,000–2,999</option><option value="3">NT$3,000–4,999</option><option value="5">NT$5,000+</option><option value="u">人均未知</option></select>
+  <select id="aw" aria-label="榮譽"><option value="">全部榮譽</option><option value="any">有任一榮譽</option><option value="star">米其林星級</option><option value="sel">米其林入選</option><option value="500">500盤</option></select>
+  <select id="sort" aria-label="排序"><option value="id">依類別</option><option value="rating">Google 評分高→低</option><option value="reviews">評論數多→少</option><option value="pa">人均低→高</option><option value="pd">人均高→低</option><option value="dist">距離近→遠</option></select>
 </div>
 <div class="crow">
   <button class="chip" data-f="occ" data-v="約會">約會</button>
@@ -107,6 +113,10 @@ td.s.up{color:var(--wine2)}
   <button class="chip" data-f="occ" data-v="朋友">朋友</button>
   <button class="chip" data-f="tier" data-v="高檔精緻">只看高檔精緻</button>
   <button class="chip" data-f="lunch" data-v="1">有平日午間方案</button>
+  <button class="chip" data-f="room" data-v="1">有包廂</button>
+  <button class="chip" data-f="kid" data-v="1">可帶小孩</button>
+  <button class="chip" data-f="byo" data-v="1">可自帶酒</button>
+  <button class="chip" data-f="easy" data-v="1">不必提早 1 個月訂</button>
   <button class="chip" data-f="now" data-v="1">現在營業中</button>
   <button class="chip" data-f="tonight" data-v="1">今晚有開</button>
   <button class="chip" data-f="fav" data-v="want">♥ 想去</button>
@@ -127,9 +137,9 @@ td.s.up{color:var(--wine2)}
 </div></main>
 
 <footer class="band fband"><div class="wrap">
-  <p class="foot">資料來源：Google 地圖「每人 NT$1,000+」篩選、2026 臺灣米其林指南、各店官網與 2026 媒體報導。「定位」與「適合場合」為整理者依類別與價位判斷；包廂、兒童、停車、開酒欄位僅填有證據者，其餘標「未查」。行政區欄位標「推定」者依地址判斷。</p>
+  <p class="foot">資料來源：Google 地圖「每人 NT$1,000+」篩選與商家資料（2026/12/06）、Google 搜尋 AI 摘要與 Google 地圖使用者回報價位（2026/12/14 逐家人工審核）、米其林指南台灣 2026、500盤 2026。人均＝最低晚餐套餐 +10% 服務費；無套餐者取人均區間中位，或 Google 使用者回報區間中位；「接近門檻」＝人均 ≤ NT$1,100。包廂、兒童、開酒查無公開資訊者標「未公開」；「需提前 ≥1 個月」＝有每月固定日開放次月訂位、一位難求等紀錄。價位與規定以店家當期公告為準。</p>
   <details id="warn"><summary>避雷名單<span id="wn"></span>・停業／暫停／未收錄</summary>
-  <p class="foot">紅字為 Google 地圖或官方公告顯示停業／暫停；「未達門檻」為公開價格人均低於 NT$1,000 而不收錄。</p>
+  <p class="foot">紅字為 Google 地圖、官方公告或多方紀錄顯示停業／暫停；灰字「未達門檻」為實查人均（含服務費）低於 NT$1,000 而不收錄。</p>
   <table class="stack"><thead><tr><th>店名</th><th>狀態</th><th>行政區</th><th>說明</th></tr></thead><tbody id="closed"></tbody></table>
   </details>
 </div></footer>
@@ -141,15 +151,21 @@ td.s.up{color:var(--wine2)}
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const DEF={cat:'',occ:[],tier:'',lunch:'',now:'',tonight:'',fav:'',price:'',q:'',dist:'',sort:'id'};
+const DEF={cat:'',occ:[],tier:'',lunch:'',room:'',kid:'',byo:'',easy:'',now:'',tonight:'',fav:'',price:'',aw:'',q:'',dist:'',sort:'id'};
 const st={...DEF,occ:new Set(),shown:60};
 let D=[],me=null;
 let favs={};try{favs=JSON.parse(localStorage.getItem('tcfd_fav')||'{}')}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('tcfd_fav',JSON.stringify(favs))}catch(e){}};
-const rat=r=>{const m=String(r.google_rating||'').match(/([\d.]+)\s*\(([\d,]+)/);return m?[+m[1],+m[2].replace(/,/g,'')]:[0,0]};
+const rat=r=>[r.rating||0,r.reviews||0];
+const hasRoom=r=>/^有/.test(r.private_room||'');
+const kidOK=r=>/^可/.test(r.kids||'');
+const byoOK=r=>!!r.corkage&&!/^(未公開|謝絕)/.test(r.corkage);
+const hard=r=>(r.booking_lead||'')!=='一般'&&!!r.booking_lead;
+const awOK=(r,v)=>{const a=(r.awards||[]).join(' ');return v==='any'?!!a:v==='star'?/米其林.星/.test(a):v==='sel'?/米其林入選|必比登/.test(a):v==='500'?/500盤/.test(a):true};
+const ppTxt=r=>r.price_pp?`人均 NT$${r.price_pp.toLocaleString('en-US')}`:'人均未知';
 const hasLunch=r=>/^有/.test(r.lunch||'');
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/臺/g,'台');
-const pcls=r=>{const t=r.price_tier||'';if(t.startsWith('$$$$'))return'3';if(t.startsWith('$$$'))return'2';if(t.startsWith('$$'))return'1';return'0'};
+const pcls=r=>{const p=r.price_pp;if(!p)return'u';return p<2000?'1':p<3000?'2':p<5000?'3':'5'};
 /* ---- hours: r.hours = 7 strings, Sunday first, like "12:00 到 14:30、18:00 到 21:30" / "休息" / "24 小時營業" ---- */
 function tpe(){const n=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);return{dow:n.getDay(),min:n.getHours()*60+n.getMinutes()}}
 function spans(txt){if(!txt||/休息/.test(txt))return[];if(/24 小時/.test(txt))return[[0,1440]];const out=[];for(const m of txt.matchAll(/(\d{1,2}):(\d{2})\s*到\s*(\d{1,2}):(\d{2})/g)){let a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];if(b<=a)b+=1440;out.push([a,b])}return out}
@@ -175,24 +191,26 @@ function ledger(){
 }
 function filt(){
   const qs=norm(st.q).split(/\s+/).filter(Boolean);
-  let a=D.filter(r=>(!st.cat||r.category===st.cat)&&(!st.dist||r.district===st.dist)&&(!st.tier||r.tier===st.tier)&&(!st.lunch||hasLunch(r))&&(!st.price||pcls(r)===st.price)&&(!st.now||openNow(r)===true)&&(!st.tonight||tonight(r)===true)&&(!st.fav||favs[r.id]===st.fav)&&[...st.occ].every(o=>(r.occasion||'').includes(o))&&(!qs.length||(h=>qs.every(t=>h.includes(t)))(norm([r.name,r.address,r.notes,r.category,r.venue,r.district,r.honors,r.tier,r.occasion,r.price_range].join(' ')))));
+  let a=D.filter(r=>(!st.cat||r.category===st.cat)&&(!st.dist||r.district===st.dist)&&(!st.tier||r.tier===st.tier)&&(!st.lunch||hasLunch(r))&&(!st.room||hasRoom(r))&&(!st.kid||kidOK(r))&&(!st.byo||byoOK(r))&&(!st.easy||!hard(r))&&(!st.aw||awOK(r,st.aw))&&(!st.price||pcls(r)===st.price)&&(!st.now||openNow(r)===true)&&(!st.tonight||tonight(r)===true)&&(!st.fav||favs[r.id]===st.fav)&&[...st.occ].every(o=>(r.occasion||'').includes(o))&&(!qs.length||(h=>qs.every(t=>h.includes(t)))(norm([r.name,r.address,r.notes,r.category,r.venue,r.district,r.honors,(r.awards||[]).join(' '),r.tier,r.occasion,r.price_range,r.price_basis].join(' ')))));
   if(st.sort==='rating')a=[...a].sort((x,y)=>rat(y)[0]-rat(x)[0]||rat(y)[1]-rat(x)[1]);
   if(st.sort==='reviews')a=[...a].sort((x,y)=>rat(y)[1]-rat(x)[1]);
+  if(st.sort==='pa')a=[...a].sort((x,y)=>(x.price_pp||1e9)-(y.price_pp||1e9));
+  if(st.sort==='pd')a=[...a].sort((x,y)=>(y.price_pp||0)-(x.price_pp||0));
   if(st.sort==='dist'&&me)a=[...a].sort((x,y)=>dkm(x)-dkm(y));
   return a;
 }
 function card(r){
   const warn=/邊界|轉型|請確認|遷址/.test(r.notes||'');
   const occ=(r.occasion||'').split('、').filter(Boolean).map(o=>`<span class="tag occ">${esc(o)}</span>`).join('');
-  const price=r.price_range||r.price_tier;
   const on=openNow(r),td=today(r),f=favs[r.id]||'';
   const hrs=r.hours&&r.hours.length===7?`<div class="hrs"><span class="${on?'open':'closed'}">${on?'營業中':'休息中'}</span> · 今日 ${esc(td.replace(/^星期.、/,'')||'—')}</div>`:'';
   const d=dkm(r);
   return `<article class="card"><button class="fav ${f}" data-id="${esc(r.id)}" title="點一下：想去 → 去過 → 取消" aria-label="收藏">${f==='been'?'✓':f==='want'?'♥':'♡'}</button><h3>${esc(r.name)}</h3>
   <div class="meta">${esc(r.category)} · ${esc(r.district)}${r.district_verified===false?'（推定）':''} · ${esc(r.address)}${r.venue&&r.venue!=='獨立餐廳'?' · '+esc(r.venue):''}${d<Infinity?` · <span class="dist">${d.toFixed(1)} km</span>`:''}</div>
-  <div class="tags"><span class="tag${r.tier==='高檔精緻'?' t1':''}">${esc(r.tier)}</span>${occ}${r.honors?`<span class="tag">${esc(r.honors.slice(0,22))}</span>`:''}</div>
-  <div class="price">${esc(price)}</div>
-  <div class="meta">Google ${esc(r.google_rating||'—')}${hasLunch(r)?' · 午間：'+esc(r.lunch_price||'有'):''}${r.private_room&&r.private_room!=='未查'?' · 包廂：'+esc(r.private_room):''}${r.kids&&r.kids!=='未查'?' · '+esc(r.kids):''}${r.phone?' · ☎ '+esc(r.phone):''}</div>
+  <div class="tags"><span class="tag${r.tier==='高檔精緻'?' t1':''}">${esc(r.tier)}</span>${(r.awards||[]).map(a=>`<span class="tag aw${/500盤/.test(a)?' p5':''}">${esc(a)}</span>`).join('')}${occ}${r.price_near?'<span class="tag near">接近門檻</span>':''}</div>
+  <div class="price">${esc(ppTxt(r))}${r.price_pp?'<span class="basis">（含服務費）</span>':''} <span class="basis">· ${esc(r.price_level||'')}</span><br><span class="basis">${esc(r.price_basis||'')}${r.price_src?'｜來源：'+esc(r.price_src):''}</span></div>
+  <div class="meta">Google ★ ${r.rating?esc(r.rating.toFixed(1))+'（'+esc(r.reviews.toLocaleString('en-US'))+' 則）':'—'}${hasLunch(r)?' · 午間：'+esc(r.lunch_price||'有'):''}${r.phone?' · ☎ '+esc(r.phone):''}</div>
+  <dl class="facts"><dt>訂位</dt><dd${hard(r)?' class="hard"':''}>${esc(r.booking_method||'—')}${hard(r)?'・需提前 ≥1 個月':''}</dd><dt>包廂</dt><dd>${esc(r.private_room||'—')}</dd><dt>兒童</dt><dd>${esc(r.kids||'—')}</dd><dt>開酒</dt><dd>${esc(r.corkage||'—')}</dd></dl>
   ${hrs}
   <div class="st${warn?' warn':''}">${warn?'⚠ 訂位前請確認｜':''}${esc(String(r.status||'').replace(/^營業中（(.+?)）$/,'✓ 仍在營運（$1）'))}</div>
   ${r.notes?`<div class="note">${esc(r.notes)}</div>`:''}
@@ -204,7 +222,7 @@ function render(jump){
   $('grid').innerHTML=a.length?a.slice(0,st.shown).map(card).join(''):'<div class="empty">沒有符合條件的餐廳，請放寬篩選。<br><button class="btn" data-reset>清除全部篩選</button></div>';
   $('more').hidden=a.length<=st.shown;
   document.querySelectorAll('.chip').forEach(b=>{const f=b.dataset.f,v=b.dataset.v;b.classList.toggle('on',f==='occ'?st.occ.has(v):st[f]===v)});
-  $('price').value=st.price;$('dist').value=st.dist;$('sort').value=st.sort;$('q').value=st.q;
+  $('price').value=st.price;$('aw').value=st.aw;$('dist').value=st.dist;$('sort').value=st.sort;$('q').value=st.q;
   ledger();save();
   if(jump){const c=$('count'),fh=getComputedStyle($('filters')).position==='sticky'?$('filters').offsetHeight:0;if(c.getBoundingClientRect().top<fh)window.scrollTo({top:c.getBoundingClientRect().top+scrollY-fh-8})}
 }
@@ -213,20 +231,21 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;load();
   const ds=[...new Set(D.map(r=>r.district))].sort((a,b)=>D.filter(r=>r.district===b).length-D.filter(r=>r.district===a).length);
   $('dist').innerHTML+=ds.map(x=>`<option>${esc(x)}</option>`).join('');
-  const top=D.filter(r=>r.tier==='高檔精緻').length,mn=D.filter(r=>r.menu_src==='官網').length;
-  const kp=()=>{$('kpis').innerHTML=[[D.length,'家收錄'],[top,'家高檔精緻'],[mn,'家官網菜單'],[D.filter(r=>openNow(r)).length,'家此刻營業中']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+  const top=D.filter(r=>(r.awards||[]).length).length,mn=D.filter(r=>r.price_pp).length;
+  const kp=()=>{$('kpis').innerHTML=[[D.length,'家收錄'],[top,'家米其林／500盤'],[mn,'家實測人均'],[D.filter(r=>openNow(r)).length,'家此刻營業中']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
   kp();render();
   setInterval(()=>{kp();if(st.now||st.tonight)render()},300000);
 }).catch(()=>{$('count').textContent='資料載入失敗，請重新整理頁面。'});
 fetch('closed.json').then(r=>r.json()).then(c=>{
   $('wn').textContent=`（${c.length}）`;
-  $('closed').innerHTML=c.map(x=>`<tr><td>${esc(x.name)}</td><td class="s${x.status==='即將開幕'?' up':''}">${esc(x.status)}</td><td>${esc(x.district)}</td><td>${esc(x.note)}</td></tr>`).join('');
+  $('closed').innerHTML=c.map(x=>`<tr><td>${esc(x.name)}</td><td class="s${x.status==='即將開幕'?' up':x.status==='未達門檻'?' ex':''}">${esc(x.status)}</td><td>${esc(x.district)}</td><td>${esc(x.note)}</td></tr>`).join('');
 }).catch(()=>{});
 $('ledger').addEventListener('click',e=>{const b=e.target.closest('.lrow');if(!b)return;st.cat=b.dataset.c;st.shown=60;render(1)});
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f,v=b.dataset.v;if(f==='occ'){st.occ.has(v)?st.occ.delete(v):st.occ.add(v)}else st[f]=st[f]===v?'':v;st.shown=60;render(1)}));
 $('q').addEventListener('input',e=>{st.q=e.target.value;st.shown=60;render()});
 $('dist').addEventListener('change',e=>{st.dist=e.target.value;st.shown=60;render(1)});
 $('price').addEventListener('change',e=>{st.price=e.target.value;st.shown=60;render(1)});
+$('aw').addEventListener('change',e=>{st.aw=e.target.value;st.shown=60;render(1)});
 $('sort').addEventListener('change',e=>{if(e.target.value==='dist'&&!me){locate();return}st.sort=e.target.value;render(1)});
 $('more').addEventListener('click',()=>{st.shown+=60;render()});
 document.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)return;const id=b.dataset.id,n={'':'want',want:'been',been:''}[favs[id]||''];if(n)favs[id]=n;else delete favs[id];saveFav();toast(n==='want'?'已加入「想去」':n==='been'?'已標記「去過」':'已取消收藏');render();if(!$('pick').hidden){const r=D.find(x=>x.id===id);$('pickcard').innerHTML=card(r)}});
@@ -236,7 +255,7 @@ $('rand').addEventListener('click',pick);$('again').addEventListener('click',pic
 $('pclose').addEventListener('click',()=>$('pick').hidden=true);$('pick').addEventListener('click',e=>{if(e.target.id==='pick')$('pick').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pick').hidden=true});
 $('share').addEventListener('click',()=>{save();const u=new URL(location.href),h=new URLSearchParams(u.hash.slice(1));const hadFav=h.has('fav');h.delete('fav');u.hash=h.toString();copy(u.toString().replace(/#$/,''),hadFav?'已複製網址（收藏是存在你這台裝置，未包含在連結中）':'已複製目前篩選的網址')});
-$('copyfav').addEventListener('click',()=>{const a=D.filter(r=>favs[r.id]==='want');if(!a.length){toast('還沒有「想去」的餐廳，點卡片右上角 ♡');return}copy(a.map(r=>`${r.name}｜${r.category}｜${r.district} ${r.address}｜${r.price_range||r.price_tier}\n${r.gmaps}`).join('\n\n'),`已複製 ${a.length} 家想去清單`)});
+$('copyfav').addEventListener('click',()=>{const a=D.filter(r=>favs[r.id]==='want');if(!a.length){toast('還沒有「想去」的餐廳，點卡片右上角 ♡');return}copy(a.map(r=>`${r.name}｜${r.category}｜${r.district} ${r.address}｜${ppTxt(r)}\n${r.gmaps}`).join('\n\n'),`已複製 ${a.length} 家想去清單`)});
 const resetAll=()=>{Object.assign(st,DEF,{occ:new Set(),shown:60});render(1)};
 $('reset').addEventListener('click',resetAll);
 document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
