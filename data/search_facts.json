@@ -3045,7 +3045,7 @@
   "private_room": "有（包廂／包場需來信洽詢）",
   "kids": "限 12 歲以上",
   "corkage": "釀造酒 NT$1,000/瓶、烈酒 NT$1,500/瓶",
-  "booking_method": "電話",
+  "booking_method": "inline",
   "booking_lead": "需 ≥1 個月",
   "price_pp": 7568,
   "price_basis": "晚餐套餐 NT$6,880 +10%",

@@ -13961,7 +13961,7 @@
    "kids": "限 12 歲以上",
    "parking": "未查",
    "corkage": "釀造酒 NT$1,000/瓶、烈酒 NT$1,500/瓶",
-   "booking": "電話（需提前 ≥1 個月）",
+   "booking": "inline（需提前 ≥1 個月）",
    "booking_url": "https://jlstudiotw.com/reservation",
    "notes": "全球唯一米其林三星現代新加坡料理，2026 年 5 月正式進駐西區存中街 59 號全新旗艦空間，由林恬耀主廚演繹極致南洋香料藝術。",
    "source": "原清單（2026/11 核實）＋ Google 地圖",
@@ -13993,7 +13993,7 @@
    "price_basis": "晚餐套餐 NT$6,880 +10%",
    "price_src": "官網／菜單",
    "price_near": false,
-   "booking_method": "電話",
+   "booking_method": "inline",
    "booking_lead": "需 ≥1 個月"
   },
   {
